@@ -2,8 +2,6 @@ import React, { useEffect, useState } from 'react'
 import { Footer, Navbar, ProductCard } from "../components"
 import Skeleton from "react-loading-skeleton";
 
-const OPENAI_API_KEY = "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";
-
 const Products = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [smartQuery, setSmartQuery] = useState("");
@@ -44,7 +42,7 @@ const Products = () => {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${OPENAI_API_KEY}`,
+          Authorization: `Bearer ${process.env.REACT_APP_OPENAI_API_KEY}`,
         },
         body: JSON.stringify({
           model: "gpt-4o-mini",
